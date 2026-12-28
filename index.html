@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Spring Checklist" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Spring 2027 Weekly Resetting Checklist</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.15);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.16);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.16);
+      --purple: #a855f7;
+      --purple-dim: rgba(168, 85, 247, 0.16);
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom) 14px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 0 54px 0;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-block p {
+      margin: 3px 0 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .week-badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: right;
+    }
+
+    .week-badge .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .week-badge .range {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .stat-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 2px 8px 2px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .section-title span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      transition: border-color 0.15s ease;
+    }
+
+    .card.complete {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.06), var(--card));
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .item-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .day-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .day-pill {
+      width: 34px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-pill.checked {
+      background: var(--green);
+      border-color: var(--green);
+      color: #0f172a;
+    }
+
+    .day-pill.today {
+      border-color: var(--accent);
+    }
+
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid var(--muted);
+      background: transparent;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .check-btn.checked {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .left-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .session-boxes {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .session-btn {
+      min-width: 34px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .session-btn.checked {
+      background: var(--green);
+      border-color: var(--green);
+      color: #0f172a;
+    }
+
+    .hours-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hours-input {
+      width: 58px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: right;
+      outline: none;
+    }
+
+    .quick-btn {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .quick-btn.danger:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .footer-bar {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .day-pill { width: 32px; height: 30px; font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <h1>Spring 2027 Weekly Checklist</h1>
+        <p>Auto-resets every Monday &bull; Built from your exact goals</p>
+      </div>
+      <div class="week-badge">
+        <div class="label">Current Week</div>
+        <div class="range" id="weekRangeLabel">Mon – Sun</div>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Daily Must-Dos (Today)</div>
+        <div class="stat-value" id="dailyTodayStat">0 / 4</div>
+        <div class="stat-sub" id="dailyWeekStat">0 / 28 checks this week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Hour-Tracked Goals</div>
+        <div class="stat-value" style="color: var(--accent);" id="hoursStat">0.0h</div>
+        <div class="stat-sub">Clubs (5h) &bull; Nonprofit (5–10h)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Weekly &amp; Weekend Items</div>
+        <div class="stat-value" style="color: var(--green);" id="weeklyDoneStat">0 / 0</div>
+        <div class="stat-sub">Completed this week</div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Daily Must-Dos (Every Day)</h2>
+      <span>Tap today's day (highlighted in blue)</span>
+    </div>
+    <div id="dailySection"></div>
+
+    <div class="section-title">
+      <h2>Weekly Sessions &amp; Multi-Day Goals</h2>
+      <span>Check off sessions as you hit them</span>
+    </div>
+    <div id="multiSessionSection"></div>
+
+    <div class="section-title">
+      <h2>Hour-Target Commitments</h2>
+      <span>Track exact weekly hours</span>
+    </div>
+    <div id="hoursSection"></div>
+
+    <div class="section-title">
+      <h2>Weekend Anchors</h2>
+      <span>Once every weekend</span>
+    </div>
+    <div id="weekendSection"></div>
+
+    <div class="section-title">
+      <h2>Languages</h2>
+      <span>Tamil, Marathi &amp; Spanish</span>
+    </div>
+    <div id="languagesSection"></div>
+
+    <div class="section-title">
+      <h2>Ongoing Weekly Focus</h2>
+      <span>Check off when touched this week</span>
+    </div>
+    <div id="ongoingSection"></div>
+
+    <div class="footer-bar">
+      <span id="saveStatus">Saved automatically on this device</span>
+      <div class="footer-actions">
+        <button class="quick-btn danger" id="resetWeekBtn">Reset This Week</button>
+        <button class="quick-btn" id="exportBtn">Export JSON</button>
+        <button class="quick-btn" id="importBtn">Import JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
+    const STORAGE_KEY = "spring_2027_weekly_reset_checklist_v2";
+
+    const DAILY_ITEMS = [
+      { id: "coursework", name: "UNC + CPCC coursework", note: "2 hrs/day" },
+      { id: "finance", name: "Study finance", note: "Every day" },
+      { id: "quant_math", name: "Study quant math", note: "Every day" },
+      { id: "read", name: "Read", note: "~30 min/day" }
+    ];
+
+    const MULTI_SESSION_ITEMS = [
+      { id: "gym", name: "Gym", note: "4 times a week", count: 4, label: "S" },
+      { id: "chess", name: "Learn & study chess", note: "4 days a week", count: 4, label: "D" },
+      { id: "sports", name: "Basketball / football", note: "2–3 days a week (workload)", count: 3, label: "S" },
+      { id: "music_play", name: "Play music (guitar, piano)", note: "2–3 sessions a week", count: 3, label: "S" },
+      { id: "sing", name: "Sing", note: "1–2 times a week", count: 2, label: "S" },
+      { id: "leetcode", name: "LeetCode problems", note: "A couple times a week", count: 2, label: "S" },
+      { id: "zetamac", name: "Zetamac", note: "A couple times a week", count: 2, label: "S" },
+      { id: "office_hours", name: "Attend office hours", note: "Once a week for each class", count: 4, label: "C" }
+    ];
+
+    const HOUR_ITEMS = [
+      { id: "clubs", name: "Clubs", note: "Target: ~5 hrs/week (meetings + outside work)", target: 5 },
+      { id: "nonprofit", name: "Build our nonprofit & impact org", note: "Target: 5–10 hrs/week", target: 5 }
+    ];
+
+    const WEEKEND_ITEMS = [
+      { id: "plyometrics", name: "Plyometrics", note: "On weekends" },
+      { id: "visual_art", name: "Visual art", note: "1 weekend day (painting, oil pastel, pencil shading, or pen stippling)" },
+      { id: "writing", name: "Writing", note: "1 weekend day (novel and/or screenplay)" }
+    ];
+
+    const LANGUAGE_ITEMS = [
+      { id: "lang_tamil", name: "Learn Tamil", note: "Practice / study this week" },
+      { id: "lang_marathi", name: "Learn Marathi", note: "Practice / study this week" },
+      { id: "lang_spanish", name: "Retain Spanish", note: "Review / practice this week" }
+    ];
+
+    const ONGOING_ITEMS = [
+      { id: "trading_terminals", name: "Trading simulators / TradingView / KF Bloomberg Terminals", note: "Learn trading & long/short equities" },
+      { id: "options", name: "Study options", note: "A little bit each week" },
+      { id: "coding_math", name: "Apply coding to math, statistics & higher-level problem solving", note: "Quant problem solving with code" },
+      { id: "coding_outside", name: "Learn coding outside CPCC (e.g., SQLBot)", note: "Separate from coursework" },
+      { id: "volunteer", name: "Volunteer at other organizations", note: "Planned & scheduled sign-ups" },
+      { id: "morehead", name: "Four pillars of Morehead-Cain", note: "Personal enrichment" },
+      { id: "listen_music", name: "Listen to music while doing other tasks", note: "Background vibe" }
+    ];
+
+    function getMondayOfCurrentWeek(dateObj) {
+      const d = new Date(dateObj);
+      const day = d.getDay(); // 0=Sun, 1=Mon
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    function getCurrentWeekKey() {
+      const mon = getMondayOfCurrentWeek(new Date());
+      const y = mon.getFullYear();
+      const m = String(mon.getMonth() + 1).padStart(2, "0");
+      const d = String(mon.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayIndexMon0() {
+      const day = new Date().getDay();
+      return day === 0 ? 6 : day - 1;
+    }
+
+    function formatWeekRange() {
+      const mon = getMondayOfCurrentWeek(new Date());
+      const sun = new Date(mon);
+      sun.setDate(mon.getDate() + 6);
+      const opts = { month: "short", day: "numeric" };
+      return `${mon.toLocaleDateString("en-US", opts)} – ${sun.toLocaleDateString("en-US", opts)}`;
+    }
+
+    function emptyWeekData() {
+      const daily = {};
+      DAILY_ITEMS.forEach(i => daily[i.id] = [false, false, false, false, false, false, false]);
+      const multi = {};
+      MULTI_SESSION_ITEMS.forEach(i => multi[i.id] = Array(i.count).fill(false));
+      const hours = {};
+      HOUR_ITEMS.forEach(i => hours[i.id] = 0);
+      const single = {};
+      [...WEEKEND_ITEMS, ...LANGUAGE_ITEMS, ...ONGOING_ITEMS].forEach(i => single[i.id] = false);
+      return { daily, multi, hours, single };
+    }
+
+    function loadState() {
+      const currentKey = getCurrentWeekKey();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.weekKey === currentKey && parsed.data) {
+            return parsed;
+          }
+          if (parsed && parsed.history) {
+            return {
+              weekKey: currentKey,
+              data: emptyWeekData(),
+              history: { ...parsed.history, [parsed.weekKey]: parsed.data }
+            };
+          }
+        }
+      } catch (e) {}
+      return { weekKey: currentKey, data: emptyWeekData(), history: {} };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        document.getElementById("saveStatus").textContent = `Saved automatically (${nowStr})`;
+      } catch (e) {
+        document.getElementById("saveStatus").textContent = "Could not save locally";
+      }
+    }
+
+    function ensureShape() {
+      const blank = emptyWeekData();
+      state.data.daily = { ...blank.daily, ...(state.data.daily || {}) };
+      state.data.multi = { ...blank.multi, ...(state.data.multi || {}) };
+      state.data.hours = { ...blank.hours, ...(state.data.hours || {}) };
+      state.data.single = { ...blank.single, ...(state.data.single || {}) };
+    }
+
+    function renderSingleList(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      let doneCount = 0;
+      items.forEach(item => {
+        const val = Boolean(state.data.single[item.id]);
+        if (val) doneCount++;
+        const card = document.createElement("div");
+        card.className = `card ${val ? "complete" : ""}`;
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="left-row">
+              <button class="check-btn ${val ? "checked" : ""}" data-type="single" data-id="${item.id}">
+                ${val ? "✓" : ""}
+              </button>
+              <div>
+                <div class="item-title">${item.name}</div>
+                <div class="item-sub">${item.note}</div>
+              </div>
+            </div>
+          </div>
+        `;
+        el.appendChild(card);
+      });
+      return doneCount;
+    }
+
+    function render() {
+      ensureShape();
+      document.getElementById("weekRangeLabel").textContent = formatWeekRange();
+      const todayIdx = getTodayIndexMon0();
+
+      // 1. Daily Must-Dos
+      const dailyEl = document.getElementById("dailySection");
+      dailyEl.innerHTML = "";
+      let todayDone = 0;
+      let weekDailyChecks = 0;
+
+      DAILY_ITEMS.forEach(item => {
+        const arr = state.data.daily[item.id];
+        if (arr[todayIdx]) todayDone++;
+        const doneCount = arr.filter(Boolean).length;
+        weekDailyChecks += doneCount;
+
+        const card = document.createElement("div");
+        card.className = `card ${doneCount === 7 ? "complete" : ""}`;
+        const pills = arr.map((val, idx) => `
+          <button class="day-pill ${val ? "checked" : ""} ${idx === todayIdx ? "today" : ""}"
+            data-type="daily" data-id="${item.id}" data-idx="${idx}" title="Day ${idx + 1}">
+            ${DAYS[idx]}
+          </button>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div>
+              <div class="item-title">${item.name}</div>
+              <div class="item-sub">${item.note} &bull; ${doneCount}/7 days</div>
+            </div>
+            <div class="day-pills">${pills}</div>
+          </div>
+        `;
+        dailyEl.appendChild(card);
+      });
+
+      // 2. Multi-session items
+      const multiEl = document.getElementById("multiSessionSection");
+      multiEl.innerHTML = "";
+      let weeklyDoneCount = 0;
+      let weeklyTotalCount = MULTI_SESSION_ITEMS.length + WEEKEND_ITEMS.length + LANGUAGE_ITEMS.length + ONGOING_ITEMS.length;
+
+      MULTI_SESSION_ITEMS.forEach(item => {
+        const arr = state.data.multi[item.id];
+        const doneCount = arr.filter(Boolean).length;
+        if (doneCount === item.count) weeklyDoneCount++;
+
+        const card = document.createElement("div");
+        card.className = `card ${doneCount === item.count ? "complete" : ""}`;
+        const boxes = arr.map((val, idx) => `
+          <button class="session-btn ${val ? "checked" : ""}"
+            data-type="multi" data-id="${item.id}" data-idx="${idx}">
+            ${val ? "✓" : item.label + (idx + 1)}
+          </button>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div>
+              <div class="item-title">${item.name}</div>
+              <div class="item-sub">${item.note} &bull; ${doneCount}/${item.count}</div>
+            </div>
+            <div class="session-boxes">${boxes}</div>
+          </div>
+        `;
+        multiEl.appendChild(card);
+      });
+
+      // 3. Hour-target items
+      const hoursEl = document.getElementById("hoursSection");
+      hoursEl.innerHTML = "";
+      let totalHours = 0;
+
+      HOUR_ITEMS.forEach(item => {
+        const val = Number(state.data.hours[item.id] || 0);
+        totalHours += val;
+        const done = val >= item.target;
+
+        const card = document.createElement("div");
+        card.className = `card ${done ? "complete" : ""}`;
+        card.innerHTML = `
+          <div class="card-top">
+            <div>
+              <div class="item-title">${item.name}</div>
+              <div class="item-sub">${item.note}</div>
+            </div>
+            <div class="hours-wrap">
+              <button class="quick-btn" data-type="addhr" data-id="${item.id}" data-delta="0.5">+0.5h</button>
+              <button class="quick-btn" data-type="addhr" data-id="${item.id}" data-delta="1">+1h</button>
+              <input class="hours-input" type="number" step="0.5" min="0" value="${val}" data-type="hrinput" data-id="${item.id}" />
+              <span style="font-size:0.78rem; color:var(--muted);">hrs</span>
+            </div>
+          </div>
+        `;
+        hoursEl.appendChild(card);
+      });
+
+      // 4. Weekend anchors, Languages & Ongoing weekly focus
+      weeklyDoneCount += renderSingleList("weekendSection", WEEKEND_ITEMS);
+      weeklyDoneCount += renderSingleList("languagesSection", LANGUAGE_ITEMS);
+      weeklyDoneCount += renderSingleList("ongoingSection", ONGOING_ITEMS);
+
+      document.getElementById("dailyTodayStat").textContent = `${todayDone} / ${DAILY_ITEMS.length}`;
+      document.getElementById("dailyWeekStat").textContent = `${weekDailyChecks} / ${DAILY_ITEMS.length * 7} checks this week`;
+      document.getElementById("hoursStat").textContent = `${totalHours.toFixed(1)}h`;
+      document.getElementById("weeklyDoneStat").textContent = `${weeklyDoneCount} / ${weeklyTotalCount}`;
+    }
+
+    document.querySelector(".container").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-type]");
+      if (!btn) return;
+      const type = btn.dataset.type;
+      const id = btn.dataset.id;
+
+      if (type === "daily") {
+        const idx = Number(btn.dataset.idx);
+        state.data.daily[id][idx] = !state.data.daily[id][idx];
+      } else if (type === "multi") {
+        const idx = Number(btn.dataset.idx);
+        state.data.multi[id][idx] = !state.data.multi[id][idx];
+      } else if (type === "single") {
+        state.data.single[id] = !state.data.single[id];
+      } else if (type === "addhr") {
+        const delta = Number(btn.dataset.delta);
+        state.data.hours[id] = Number(((state.data.hours[id] || 0) + delta).toFixed(2));
+      }
+
+      saveState();
+      render();
+    });
+
+    document.querySelector(".container").addEventListener("change", (e) => {
+      const input = e.target.closest("input[data-type='hrinput']");
+      if (!input) return;
+      const id = input.dataset.id;
+      state.data.hours[id] = Math.max(0, Number(parseFloat(input.value) || 0));
+      saveState();
+      render();
+    });
+
+    document.getElementById("resetWeekBtn").addEventListener("click", () => {
+      if (confirm("Reset all checkboxes and hours for this week?")) {
+        state.data = emptyWeekData();
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `spring_weekly_checklist_${state.weekKey}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (parsed && parsed.data) {
+            state = parsed;
+            saveState();
+            render();
+            alert("Backup restored!");
+          }
+        } catch (err) {
+          alert("Invalid JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Check automatically if a new Monday started
+    setInterval(() => {
+      const key = getCurrentWeekKey();
+      if (key !== state.weekKey) {
+        state.history[state.weekKey] = state.data;
+        state.weekKey = key;
+        state.data = emptyWeekData();
+        saveState();
+        render();
+      }
+    }, 60000);
+
+    render();
+  </script>
+</body>
+</html>
